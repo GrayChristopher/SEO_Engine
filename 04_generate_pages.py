@@ -10,10 +10,11 @@ DATA_FILE = BASE_DIR / "02_generated_content.csv"
 VALIDATOR_FILE = BASE_DIR / "03_validate_content.py"
 OUTPUT_DIR = BASE_DIR / "output"
 
-print("Running content validation...")
+print("Running content validation...", flush=True)
 
 result = subprocess.run(
-    [sys.executable, str(VALIDATOR_FILE)]
+    [sys.executable, str(VALIDATOR_FILE)],
+    cwd=BASE_DIR,
 )
 
 if result.returncode != 0:

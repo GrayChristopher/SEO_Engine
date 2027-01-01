@@ -1,6 +1,8 @@
-# TrashLab Programmatic SEO Engine
+# SEO Engine
 
-A working programmatic SEO pipeline that generates 25 landing pages for a waste-hauler software keyword cluster using structured market data, constrained content generation, deterministic validation, and a reusable HTML template.
+A working programmatic SEO pipeline that generates 25 landing pages for a waste-hauler software keyword cluster. It uses structured market data, a saved content layer, deterministic validation, and one reusable HTML template.
+
+The sample pages are written for Kestrelhaul, a fictional waste-hauler software product.
 
 ## Overview
 
@@ -34,7 +36,7 @@ The objective is to demonstrate a repeatable generation system rather than manua
 03_validate_content.py
 04_generate_pages.py
 page.html
-Output.zip
+output/
 requirements.txt
 README.md
 ```
@@ -100,27 +102,21 @@ Reusable Jinja HTML template shared by all 25 pages.
 
 The template controls page structure and presentation while the CSV controls market-specific content.
 
-### Output.zip
+### output/
 
 Contains the 25 generated sample HTML pages produced by the pipeline.
 
-Running `04_generate_pages.py` recreates these pages in an `output/` directory.
+Running `04_generate_pages.py` recreates these pages in the same directory.
 
-## Run the Pipeline
-
-Install dependencies:
+## Run it
 
 ```bash
 pip install -r requirements.txt
-```
-
-Run:
-
-```bash
+python 03_validate_content.py
 python 04_generate_pages.py
 ```
 
-Successful execution validates the content and generates all 25 HTML pages.
+25 markets in, 25 pages out, validation passes.
 
 ## Accuracy Guardrails
 

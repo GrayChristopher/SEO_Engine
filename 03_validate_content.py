@@ -1,8 +1,10 @@
 import pandas as pd
 import re
 import sys
+from pathlib import Path
 
-INPUT_FILE = "02_generated_content.csv"
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_FILE = BASE_DIR / "02_generated_content.csv"
 
 REQUIRED_FIELDS = [
     "city",
